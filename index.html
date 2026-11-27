@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lola &amp; Martin · 1er, 2 &amp; 3 octobre 2027</title>
+  <meta name="description" content="Réponse à l’invitation au mariage de Lola et Martin, au Manoir du Bout du Pont à Agnac.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chenevez-deramecourt.fr/">
+  <meta property="og:title" content="Lola &amp; Martin · 1er, 2 &amp; 3 octobre 2027">
+  <meta property="og:description" content="Réponse à l’invitation au mariage de Lola et Martin, au Manoir du Bout du Pont à Agnac.">
+  <meta property="og:image" content="https://chenevez-deramecourt.fr/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F5EFE4">
+  <link rel="icon" href="favicon.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --creme: #F5EFE4;
+      --encre: #2A1F1A;
+      --encre-douce: #6B5A4E;
+      --bordeaux: #5E1A24;
+      --filet: #D6C3AE;
+      --filet-fonce: #958069;
+      --champ: #FBF8F2;
+      --indication: #A89A8C;
+      --survol: #F1E7D8;
+      --erreur: #8A2B2B;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Jost", system-ui, sans-serif;
+      --transition: 0.2s cubic-bezier(0.44, 0, 0.56, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--creme);
+      color: var(--encre-douce);
+      font: 400 16px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, p { margin: 0; }
+
+    /* Styles de texte (repris de Framer) */
+    .surtitre { font: 500 12px/1.4 var(--sans); letter-spacing: 0.24em; text-transform: uppercase; color: var(--bordeaux); }
+    .titre-principal { font: italic 400 112px/1 var(--serif); letter-spacing: -0.01em; color: var(--encre); }
+    .titre-principal .esperluette { color: var(--bordeaux); }
+    .titre-section { font: 400 56px/1.1 var(--serif); color: var(--encre); text-wrap: balance; }
+    .titre-carte { font: 500 30px/1.2 var(--serif); color: var(--encre); font-variant-numeric: lining-nums; }
+    .petit { font-size: 14px; line-height: 1.6; }
+    .libelle { font: 500 12px/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--encre); }
+    .monogramme { font: italic 500 26px/1 var(--serif); color: var(--bordeaux); }
+    sup { font-size: 0.6em; line-height: 0; vertical-align: 0.6em; }
+    .ornement { display: block; width: 200px; height: 20px; }
+
+    /* Boutons */
+    .bouton {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 16px 40px; border: 0; border-radius: 4px;
+      background: var(--bordeaux); color: var(--creme);
+      font: 500 13px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      transition: background-color 0.25s cubic-bezier(0.44, 0, 0.56, 1), opacity 0.25s;
+    }
+    .bouton:hover { background: var(--encre); }
+    .bouton:focus-visible { outline: 2px solid var(--bordeaux); outline-offset: 3px; }
+    .bouton-envoyer { width: 100%; padding: 24px 32px; }
+    .bouton-envoyer[data-etat="incomplet"] { background: var(--encre-douce); opacity: 0.55; cursor: not-allowed; }
+    .bouton-envoyer[data-etat="envoi"] { opacity: 0.7; cursor: progress; }
+    .bouton-envoyer[data-etat="erreur"] { background: var(--erreur); }
+
+    /* Sections */
+    .contenu { width: 100%; max-width: 1080px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+    .couverture {
+      min-height: 85vh; padding: 96px 40px 120px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .couverture .contenu { gap: 32px; }
+    .date-lieu { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+    .rsvp { background: var(--bordeaux); padding: 120px 40px; display: flex; justify-content: center; }
+    .rsvp .contenu { gap: 48px; }
+    .rsvp-entete { display: flex; flex-direction: column; gap: 16px; }
+    .rsvp-entete > * { color: var(--creme); }
+    .rsvp-entete p:last-child { text-wrap: pretty; }
+
+    /* Formulaire */
+    form {
+      width: 100%; max-width: 720px; padding: 48px;
+      background: var(--creme); border-radius: 4px;
+      display: flex; flex-direction: column; gap: 24px; text-align: left;
+    }
+    .champ { display: flex; flex-direction: column; gap: 8px; }
+    .champ input {
+      height: 48px; padding: 16px; width: 100%;
+      background: var(--champ); color: var(--encre);
+      border: 1px solid var(--filet-fonce); border-radius: 4px;
+      font: 400 15px/1.2 var(--sans);
+      transition: border-color var(--transition);
+    }
+    .champ input::placeholder { color: var(--indication); }
+    .champ input:focus { outline: none; border-color: var(--bordeaux); }
+
+    fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+    legend { padding: 0; margin-bottom: 16px; }
+    .choix { display: flex; flex-wrap: wrap; gap: 16px; }
+    .case {
+      flex: 1 1 170px; display: flex; align-items: center; gap: 8px; padding: 16px;
+      background: var(--champ); color: var(--encre);
+      border: 1px solid var(--filet); border-radius: 4px; cursor: pointer;
+      transition: background-color var(--transition), box-shadow var(--transition);
+    }
+    .case:hover { background: var(--survol); box-shadow: 0 2px 8px rgba(94, 26, 36, 0.10); }
+    .case input {
+      appearance: none; -webkit-appearance: none; flex: none; margin: 0;
+      width: 18px; height: 18px; border: 1px solid var(--filet-fonce); border-radius: 4px;
+      background: var(--champ) center / 12px no-repeat; cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+    .case input:checked {
+      background-color: var(--bordeaux); border-color: var(--bordeaux);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5' fill='none' stroke='%23F5EFE4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+    .case input:focus-visible { outline: 2px solid var(--bordeaux); outline-offset: 2px; }
+    .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    /* Confirmation */
+    dialog {
+      width: 90%; max-width: 480px; padding: 56px 40px 48px; border: 0; border-radius: 4px;
+      background: var(--creme); color: var(--encre-douce); text-align: center;
+      box-shadow: 0 2px 4px rgba(42, 31, 26, 0.12), 0 12px 32px rgba(42, 31, 26, 0.18);
+    }
+    dialog[open] { display: flex; flex-direction: column; align-items: center; gap: 24px; animation: apparition 0.3s cubic-bezier(0.44, 0, 0.56, 1); }
+    dialog::backdrop { background: rgba(42, 31, 26, 0.6); }
+    @keyframes apparition { from { opacity: 0; transform: translateY(8px); } }
+
+    /* Pied de page */
+    footer { padding: 72px 40px; display: flex; justify-content: center; }
+    footer .contenu { gap: 24px; }
+
+    /* Tablette */
+    @media (max-width: 1199px) {
+      .titre-principal { font-size: 88px; }
+      .titre-section { font-size: 48px; }
+      .titre-carte { font-size: 28px; }
+      .couverture { padding: 80px 32px 96px; }
+      .rsvp { padding: 96px 32px; }
+      footer { padding: 64px 32px; }
+    }
+
+    /* Téléphone */
+    @media (max-width: 809px) {
+      .titre-principal { font-size: 60px; }
+      .titre-section { font-size: 38px; }
+      .titre-carte { font-size: 26px; }
+      .couverture { min-height: 80vh; padding: 64px 24px 80px; }
+      .rsvp { padding: 80px 24px; }
+      form { padding: 32px 24px; }
+      footer { padding: 56px 24px; }
+      dialog { padding: 48px 24px 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="couverture">
+    <div class="contenu">
+      <p class="surtitre">Nous nous marions</p>
+      <h1 class="titre-principal">Lola <span class="esperluette">&amp;</span> Martin</h1>
+      <svg class="ornement" viewBox="0 0 200 20" fill="none" aria-hidden="true"><line x1="0" y1="10" x2="84" y2="10" stroke="#5E1A24"/><path d="M100 2 C106 7 106 13 100 18 C94 13 94 7 100 2 Z" stroke="#5E1A24"/><line x1="100" y1="5" x2="100" y2="15" stroke="#5E1A24" stroke-width="0.75"/><line x1="116" y1="10" x2="200" y2="10" stroke="#5E1A24"/></svg>
+      <div class="date-lieu">
+        <p class="titre-carte">1<sup>er</sup>, 2 &amp; 3 octobre 2027</p>
+        <p>Manoir du Bout du Pont · Agnac, Lot-et-Garonne</p>
+      </div>
+      <a class="bouton" href="#rsvp">Répondre à l’invitation</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="rsvp" id="rsvp" aria-labelledby="rsvp-titre">
+      <div class="contenu">
+        <div class="rsvp-entete">
+          <p class="surtitre">RSVP</p>
+          <h2 class="titre-section" id="rsvp-titre">Serez-vous des nôtres&#8239;?</h2>
+          <p>Cochez les cérémonies auxquelles vous serez présent·e. Si vous ne pouvez pas venir, envoyez simplement votre nom.</p>
+        </div>
+
+        <form id="formulaire" novalidate>
+          <label class="champ">
+            <span class="libelle">Nom et prénom</span>
+            <input type="text" name="Nom" placeholder="Camille Dupont" autocomplete="name" required maxlength="200">
+          </label>
+
+          <fieldset>
+            <legend class="libelle">Quels jours serez-vous là&#8239;?</legend>
+            <div class="choix">
+              <label class="case">
+                <input type="checkbox" name="Vendredi - Mairie" value="Oui">
+                <span>Vendredi · cérémonie à la mairie</span>
+              </label>
+              <label class="case">
+                <input type="checkbox" name="Samedi - Mariage" value="Oui">
+                <span>Samedi · cérémonie laïque</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="piege" aria-hidden="true">
+            <label>Ne pas remplir <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <button class="bouton bouton-envoyer" type="submit" data-etat="incomplet">Formulaire incomplet</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenu">
+      <p class="monogramme">L &amp; M</p>
+      <svg class="ornement" viewBox="0 0 200 20" fill="none" aria-hidden="true"><line x1="0" y1="10" x2="84" y2="10" stroke="#5E1A24"/><path d="M100 2 C106 7 106 13 100 18 C94 13 94 7 100 2 Z" stroke="#5E1A24"/><line x1="100" y1="5" x2="100" y2="15" stroke="#5E1A24" stroke-width="0.75"/><line x1="116" y1="10" x2="200" y2="10" stroke="#5E1A24"/></svg>
+      <p class="petit">1<sup>er</sup>, 2 &amp; 3 octobre 2027 · Manoir du Bout du Pont, Agnac</p>
+    </div>
+  </footer>
+
+  <dialog id="confirmation" aria-labelledby="confirmation-titre">
+    <p class="surtitre">Merci</p>
+    <h2 class="titre-section" id="confirmation-titre">Votre réponse est bien reçue</h2>
+    <p>Nous avons hâte de partager ce week-end d’octobre avec vous.</p>
+    <button class="bouton" type="button" id="fermer">Fermer</button>
+  </dialog>
+
+  <script>
+    // Adresse du script Google (« Déployer › Nouveau déploiement › Application Web »)
+    const SCRIPT_URL = "";
+
+    const formulaire = document.getElementById("formulaire");
+    const nom = formulaire.elements["Nom"];
+    const bouton = formulaire.querySelector(".bouton-envoyer");
+    const confirmation = document.getElementById("confirmation");
+
+    const LIBELLES = {
+      pret: "Envoyer ma réponse",
+      incomplet: "Formulaire incomplet",
+      envoi: "Envoi en cours…",
+      erreur: "Oups, réessayez",
+    };
+
+    function etat(valeur) {
+      bouton.dataset.etat = valeur;
+      bouton.textContent = LIBELLES[valeur];
+    }
+
+    function verifier() {
+      if (bouton.dataset.etat === "envoi") return;
+      etat(nom.value.trim() ? "pret" : "incomplet");
+    }
+
+    nom.addEventListener("input", verifier);
+    verifier();
+
+    formulaire.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!nom.value.trim()) { nom.focus(); return; }
+      if (bouton.dataset.etat === "envoi") return;
+
+      const donnees = new URLSearchParams();
+      donnees.set("Nom", nom.value.trim());
+      for (const caseACocher of formulaire.querySelectorAll('input[type="checkbox"]')) {
+        donnees.set(caseACocher.name, caseACocher.checked ? "Oui" : "Non");
+      }
+      donnees.set("site_web", formulaire.elements["site_web"].value);
+
+      etat("envoi");
+      try {
+        const reponse = await fetch(SCRIPT_URL, { method: "POST", body: donnees });
+        const resultat = await reponse.json();
+        if (!resultat.ok) throw new Error(resultat.erreur || "Envoi refusé");
+        formulaire.reset();
+        etat("incomplet");
+        confirmation.showModal();
+      } catch (erreur) {
+        console.error(erreur);
+        etat("erreur");
+      }
+    });
+
+    document.getElementById("fermer").addEventListener("click", () => confirmation.close());
+    // Un clic sur le fond sombre ferme la confirmation
+    confirmation.addEventListener("click", (event) => {
+      const cadre = confirmation.getBoundingClientRect();
+      const dehors = event.clientX < cadre.left || event.clientX > cadre.right || event.clientY < cadre.top || event.clientY > cadre.bottom;
+      if (dehors) confirmation.close();
+    });
+  </script>
+</body>
+</html>
