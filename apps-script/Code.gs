@@ -5,7 +5,7 @@
 const ONGLET = null;
 
 // Colonnes écrites par le site. Celles qui manquent sont ajoutées à droite des en-têtes existants.
-const COLONNES = ["Date", "Nom", "Vendredi - Mairie", "Samedi - Mariage"];
+const COLONNES = ["Date", "Nom", "Vendredi - Mairie", "Samedi - Mariage", "Dimanche - Brunch"];
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
@@ -36,6 +36,7 @@ function doPost(e) {
       "Nom": nom,
       "Vendredi - Mairie": ouiNon(p["Vendredi - Mairie"]),
       "Samedi - Mariage": ouiNon(p["Samedi - Mariage"]),
+      "Dimanche - Brunch": ouiNon(p["Dimanche - Brunch"]),
     };
     feuille.appendRow(entetes.map((h) => (h in valeurs ? valeurs[h] : "")));
   } finally {

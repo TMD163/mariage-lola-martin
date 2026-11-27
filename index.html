@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Lola &amp; Martin · 1er, 2 &amp; 3 octobre 2027</title>
   <meta name="description" content="Réponse à l’invitation au mariage de Lola et Martin, au Manoir du Bout du Pont à Agnac.">
   <meta property="og:type" content="website">
@@ -13,18 +13,19 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#F5EFE4">
+  <meta name="theme-color" content="#5E1A24">
   <link rel="icon" href="favicon.jpg" type="image/jpeg">
   <link rel="apple-touch-icon" href="favicon.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
       --creme: #F5EFE4;
       --encre: #2A1F1A;
       --encre-douce: #6B5A4E;
       --bordeaux: #5E1A24;
+      --rose: #D9A5A0;
       --filet: #D6C3AE;
       --filet-fonce: #958069;
       --champ: #FBF8F2;
@@ -37,69 +38,66 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html, body { height: 100%; }
     body {
       margin: 0;
+      overflow: hidden;
       background: var(--creme);
       color: var(--encre-douce);
-      font: 400 16px/1.7 var(--sans);
+      font: 400 16px/1.6 var(--sans);
       -webkit-font-smoothing: antialiased;
     }
     h1, h2, p { margin: 0; }
-
-    /* Styles de texte (repris de Framer) */
-    .surtitre { font: 500 12px/1.4 var(--sans); letter-spacing: 0.24em; text-transform: uppercase; color: var(--bordeaux); }
-    .titre-principal { font: italic 400 112px/1 var(--serif); letter-spacing: -0.01em; color: var(--encre); }
-    .titre-principal .esperluette { color: var(--bordeaux); }
-    .titre-section { font: 400 56px/1.1 var(--serif); color: var(--encre); text-wrap: balance; }
-    .titre-carte { font: 500 30px/1.2 var(--serif); color: var(--encre); font-variant-numeric: lining-nums; }
-    .petit { font-size: 14px; line-height: 1.6; }
-    .libelle { font: 500 12px/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--encre); }
-    .monogramme { font: italic 500 26px/1 var(--serif); color: var(--bordeaux); }
     sup { font-size: 0.6em; line-height: 0; vertical-align: 0.6em; }
-    .ornement { display: block; width: 200px; height: 20px; }
 
-    /* Boutons */
-    .bouton {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 16px 40px; border: 0; border-radius: 4px;
-      background: var(--bordeaux); color: var(--creme);
-      font: 500 13px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase;
-      text-decoration: none; cursor: pointer;
-      transition: background-color 0.25s cubic-bezier(0.44, 0, 0.56, 1), opacity 0.25s;
+    .surtitre { font: 500 12px/1.4 var(--sans); letter-spacing: 0.24em; text-transform: uppercase; color: var(--bordeaux); }
+    .libelle { font: 500 12px/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--encre); }
+    .titre-section { font: 400 clamp(30px, 4vh, 44px)/1.1 var(--serif); color: var(--encre); text-wrap: balance; }
+
+    /* Mise en page : deux colonnes qui tiennent dans l’écran */
+    .page {
+      display: grid;
+      grid-template-columns: minmax(340px, 38%) 1fr;
+      height: 100vh;
+      height: 100dvh;
     }
-    .bouton:hover { background: var(--encre); }
-    .bouton:focus-visible { outline: 2px solid var(--bordeaux); outline-offset: 3px; }
-    .bouton-envoyer { width: 100%; padding: 24px 32px; }
-    .bouton-envoyer[data-etat="incomplet"] { background: var(--encre-douce); opacity: 0.55; cursor: not-allowed; }
-    .bouton-envoyer[data-etat="envoi"] { opacity: 0.7; cursor: progress; }
-    .bouton-envoyer[data-etat="erreur"] { background: var(--erreur); }
 
-    /* Sections */
-    .contenu { width: 100%; max-width: 1080px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-
-    .couverture {
-      min-height: 85vh; padding: 96px 40px 120px;
-      display: flex; align-items: center; justify-content: center;
+    /* Colonne gauche */
+    .panneau {
+      background: var(--bordeaux);
+      color: var(--creme);
+      padding: clamp(32px, 7vh, 72px) clamp(32px, 4vw, 64px);
+      display: flex; flex-direction: column; gap: clamp(16px, 3vh, 32px);
+      overflow: hidden;
     }
-    .couverture .contenu { gap: 32px; }
-    .date-lieu { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .panneau .surtitre { color: var(--filet); display: flex; align-items: center; gap: 16px; }
+    .panneau .surtitre::before { content: ""; width: 40px; height: 1px; background: currentColor; opacity: 0.7; }
+    .noms { font: 400 clamp(56px, 10vh, 104px)/0.95 var(--serif); letter-spacing: -0.01em; }
+    .noms span { display: block; font-style: italic; font-weight: 300; color: var(--rose); }
+    .infos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--filet); }
+    .infos li { display: flex; align-items: center; gap: 12px; }
+    .infos svg { flex: none; width: 16px; height: 16px; }
+    .illustration { flex: 1 1 0; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
+    .illustration img { display: block; width: 100%; max-width: 420px; max-height: 100%; object-fit: contain; object-position: center bottom; }
 
-    .rsvp { background: var(--bordeaux); padding: 120px 40px; display: flex; justify-content: center; }
-    .rsvp .contenu { gap: 48px; }
-    .rsvp-entete { display: flex; flex-direction: column; gap: 16px; }
-    .rsvp-entete > * { color: var(--creme); }
+    /* Colonne droite */
+    .contenu {
+      overflow-y: auto; /* ne défile que si l’écran est trop petit (clavier ouvert, très petit téléphone) */
+      padding: clamp(32px, 7vh, 72px) clamp(32px, 6vw, 96px);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .contenu-interieur { width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: clamp(20px, 4vh, 40px); }
+    .invitation { font: 400 clamp(22px, 3.3vh, 32px)/1.35 var(--serif); color: var(--encre); text-wrap: pretty; }
+    .invitation em { color: var(--bordeaux); }
+    .filet { width: 64px; height: 1px; background: var(--filet); border: 0; margin: 0; }
+    .rsvp-entete { display: flex; flex-direction: column; gap: 8px; }
     .rsvp-entete p:last-child { text-wrap: pretty; }
 
     /* Formulaire */
-    form {
-      width: 100%; max-width: 720px; padding: 48px;
-      background: var(--creme); border-radius: 4px;
-      display: flex; flex-direction: column; gap: 24px; text-align: left;
-    }
+    form { display: flex; flex-direction: column; gap: clamp(16px, 2.6vh, 24px); }
     .champ { display: flex; flex-direction: column; gap: 8px; }
     .champ input {
-      height: 48px; padding: 16px; width: 100%;
+      height: 48px; padding: 14px 16px; width: 100%;
       background: var(--champ); color: var(--encre);
       border: 1px solid var(--filet-fonce); border-radius: 4px;
       font: 400 15px/1.2 var(--sans);
@@ -108,18 +106,23 @@
     .champ input::placeholder { color: var(--indication); }
     .champ input:focus { outline: none; border-color: var(--bordeaux); }
 
-    fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
-    legend { padding: 0; margin-bottom: 16px; }
-    .choix { display: flex; flex-wrap: wrap; gap: 16px; }
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    legend { padding: 0; margin-bottom: 8px; }
+    .choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .case {
-      flex: 1 1 170px; display: flex; align-items: center; gap: 8px; padding: 16px;
+      position: relative; display: flex; flex-direction: column; gap: 4px;
+      padding: 14px 16px 14px 44px;
       background: var(--champ); color: var(--encre);
       border: 1px solid var(--filet); border-radius: 4px; cursor: pointer;
-      transition: background-color var(--transition), box-shadow var(--transition);
+      transition: background-color var(--transition), box-shadow var(--transition), border-color var(--transition);
     }
     .case:hover { background: var(--survol); box-shadow: 0 2px 8px rgba(94, 26, 36, 0.10); }
+    .case:has(input:checked) { border-color: var(--bordeaux); }
+    .case .jour { font: 500 11px/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--encre-douce); }
+    .case .moment { font: 500 19px/1.15 var(--serif); }
     .case input {
-      appearance: none; -webkit-appearance: none; flex: none; margin: 0;
+      position: absolute; left: 16px; top: 16px;
+      appearance: none; -webkit-appearance: none; margin: 0;
       width: 18px; height: 18px; border: 1px solid var(--filet-fonce); border-radius: 4px;
       background: var(--champ) center / 12px no-repeat; cursor: pointer;
       transition: background-color var(--transition), border-color var(--transition);
@@ -131,6 +134,22 @@
     .case input:focus-visible { outline: 2px solid var(--bordeaux); outline-offset: 2px; }
     .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
+    /* Boutons */
+    .bouton {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 16px 40px; border: 0; border-radius: 4px;
+      background: var(--bordeaux); color: var(--creme);
+      font: 500 13px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.25s cubic-bezier(0.44, 0, 0.56, 1), opacity 0.25s;
+    }
+    .bouton:hover { background: var(--encre); }
+    .bouton:focus-visible { outline: 2px solid var(--bordeaux); outline-offset: 3px; }
+    .bouton-envoyer { width: 100%; padding: 20px 32px; }
+    .bouton-envoyer[data-etat="incomplet"] { background: var(--encre-douce); opacity: 0.55; cursor: not-allowed; }
+    .bouton-envoyer[data-etat="envoi"] { opacity: 0.7; cursor: progress; }
+    .bouton-envoyer[data-etat="erreur"] { background: var(--erreur); }
+
     /* Confirmation */
     dialog {
       width: 90%; max-width: 480px; padding: 56px 40px 48px; border: 0; border-radius: 4px;
@@ -139,100 +158,113 @@
     }
     dialog[open] { display: flex; flex-direction: column; align-items: center; gap: 24px; animation: apparition 0.3s cubic-bezier(0.44, 0, 0.56, 1); }
     dialog::backdrop { background: rgba(42, 31, 26, 0.6); }
+    dialog .titre-section { font-size: clamp(32px, 5vh, 44px); }
     @keyframes apparition { from { opacity: 0; transform: translateY(8px); } }
 
-    /* Pied de page */
-    footer { padding: 72px 40px; display: flex; justify-content: center; }
-    footer .contenu { gap: 24px; }
-
-    /* Tablette */
-    @media (max-width: 1199px) {
-      .titre-principal { font-size: 88px; }
-      .titre-section { font-size: 48px; }
-      .titre-carte { font-size: 28px; }
-      .couverture { padding: 80px 32px 96px; }
-      .rsvp { padding: 96px 32px; }
-      footer { padding: 64px 32px; }
+    /* Tablette en portrait et téléphone : bandeau en haut, formulaire en dessous */
+    @media (max-width: 900px) {
+      /* Le bandeau prend la place laissée par le formulaire ; l’illustration remplit ce qui reste */
+      .page { display: flex; flex-direction: column; }
+      .panneau { flex: 1 1 auto; min-height: 0; padding: clamp(20px, 4vh, 40px) 24px clamp(12px, 2vh, 24px); gap: clamp(8px, 1.6vh, 16px); }
+      .noms { font-size: clamp(34px, 5.5vh, 60px); white-space: nowrap; }
+      .noms span { display: inline; }
+      .infos { font-size: 13px; gap: 4px; }
+      .illustration { flex: 1 1 0; min-height: 0; max-height: 220px; }
+      .illustration img { width: auto; height: 100%; max-width: 100%; }
+      .contenu { flex: 0 1 auto; min-height: 0; padding: clamp(14px, 2.6vh, 40px) 20px; justify-content: flex-start; }
+      .contenu-interieur { gap: clamp(10px, 2vh, 28px); }
+      .invitation { font-size: clamp(18px, 2.5vh, 26px); }
+      .filet { display: none; }
+      form { gap: clamp(12px, 1.9vh, 20px); }
+      .champ input { height: 44px; }
+      .choix { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .case { padding: 10px 8px 10px 32px; }
+      .case input { left: 8px; top: 11px; }
+      .case .jour { font-size: 10px; letter-spacing: 0.06em; }
+      .case .moment { font-size: 16px; }
+      .bouton-envoyer { padding: 16px 24px; }
+      .rsvp-entete .rsvp-aide { font-size: 14px; line-height: 1.5; }
     }
 
-    /* Téléphone */
-    @media (max-width: 809px) {
-      .titre-principal { font-size: 60px; }
-      .titre-section { font-size: 38px; }
-      .titre-carte { font-size: 26px; }
-      .couverture { min-height: 80vh; padding: 64px 24px 80px; }
-      .rsvp { padding: 80px 24px; }
-      form { padding: 32px 24px; }
-      footer { padding: 56px 24px; }
-      dialog { padding: 48px 24px 40px; }
+    /* Très petits écrans en hauteur : on retire l’illustration */
+    @media (max-width: 900px) and (max-height: 700px) {
+      .illustration { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
 <body>
-  <header class="couverture">
-    <div class="contenu">
-      <p class="surtitre">Nous nous marions</p>
-      <h1 class="titre-principal">Lola <span class="esperluette">&amp;</span> Martin</h1>
-      <svg class="ornement" viewBox="0 0 200 20" fill="none" aria-hidden="true"><line x1="0" y1="10" x2="84" y2="10" stroke="#5E1A24"/><path d="M100 2 C106 7 106 13 100 18 C94 13 94 7 100 2 Z" stroke="#5E1A24"/><line x1="100" y1="5" x2="100" y2="15" stroke="#5E1A24" stroke-width="0.75"/><line x1="116" y1="10" x2="200" y2="10" stroke="#5E1A24"/></svg>
-      <div class="date-lieu">
-        <p class="titre-carte">1<sup>er</sup>, 2 &amp; 3 octobre 2027</p>
-        <p>Manoir du Bout du Pont · Agnac, Lot-et-Garonne</p>
+  <div class="page">
+    <header class="panneau">
+      <p class="surtitre">Mariage 2027</p>
+      <h1 class="noms">Lola <span>&amp; Martin</span></h1>
+      <ul class="infos">
+        <li>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>
+          <span>1<sup>er</sup>, 2 &amp; 3 octobre 2027</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 14.5s-4.5-4.2-4.5-7.7a4.5 4.5 0 0 1 9 0c0 3.5-4.5 7.7-4.5 7.7Z"/><circle cx="8" cy="6.8" r="1.6"/></svg>
+          <span>Manoir du Bout du Pont, Agnac</span>
+        </li>
+      </ul>
+      <div class="illustration">
+        <img src="illustration.svg" alt="Les mariés marchant main dans la main parmi les fleurs des champs, devant le manoir" width="360" height="188">
       </div>
-      <a class="bouton" href="#rsvp">Répondre à l’invitation</a>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <section class="rsvp" id="rsvp" aria-labelledby="rsvp-titre">
-      <div class="contenu">
-        <div class="rsvp-entete">
-          <p class="surtitre">RSVP</p>
-          <h2 class="titre-section" id="rsvp-titre">Serez-vous des nôtres&#8239;?</h2>
-          <p>Cochez les cérémonies auxquelles vous serez présent·e. Si vous ne pouvez pas venir, envoyez simplement votre nom.</p>
-        </div>
+    <main class="contenu">
+      <div class="contenu-interieur">
+        <p class="invitation">Nous avons la joie de vous inviter à <em>célébrer notre union</em>, le temps d’un week-end d’automne au Manoir du Bout du Pont.</p>
 
-        <form id="formulaire" novalidate>
-          <label class="champ">
-            <span class="libelle">Nom et prénom</span>
-            <input type="text" name="Nom" placeholder="Camille Dupont" autocomplete="name" required maxlength="200">
-          </label>
+        <hr class="filet">
 
-          <fieldset>
-            <legend class="libelle">Quels jours serez-vous là&#8239;?</legend>
-            <div class="choix">
-              <label class="case">
-                <input type="checkbox" name="Vendredi - Mairie" value="Oui">
-                <span>Vendredi · cérémonie à la mairie</span>
-              </label>
-              <label class="case">
-                <input type="checkbox" name="Samedi - Mariage" value="Oui">
-                <span>Samedi · cérémonie laïque</span>
-              </label>
+        <section class="rsvp" aria-labelledby="rsvp-titre">
+          <form id="formulaire" novalidate>
+            <div class="rsvp-entete">
+              <h2 class="surtitre" id="rsvp-titre">Serez-vous des nôtres&#8239;?</h2>
+              <p class="rsvp-aide">Cochez les moments où vous serez là. Si vous ne pouvez pas venir, envoyez simplement votre nom.</p>
             </div>
-          </fieldset>
 
-          <div class="piege" aria-hidden="true">
-            <label>Ne pas remplir <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label>
-          </div>
+            <label class="champ">
+              <span class="libelle">Nom et prénom</span>
+              <input type="text" name="Nom" placeholder="Camille Dupont" autocomplete="name" required maxlength="200">
+            </label>
 
-          <button class="bouton bouton-envoyer" type="submit" data-etat="incomplet">Formulaire incomplet</button>
-        </form>
+            <fieldset>
+              <legend class="libelle">Vous serez là pour…</legend>
+              <div class="choix">
+                <label class="case">
+                  <input type="checkbox" name="Vendredi - Mairie" value="Oui">
+                  <span class="jour">Vendredi</span>
+                  <span class="moment">Mariage civil</span>
+                </label>
+                <label class="case">
+                  <input type="checkbox" name="Samedi - Mariage" value="Oui">
+                  <span class="jour">Samedi</span>
+                  <span class="moment">Cérémonie laïque</span>
+                </label>
+                <label class="case">
+                  <input type="checkbox" name="Dimanche - Brunch" value="Oui">
+                  <span class="jour">Dimanche</span>
+                  <span class="moment">Brunch</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="piege" aria-hidden="true">
+              <label>Ne pas remplir <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label>
+            </div>
+
+            <button class="bouton bouton-envoyer" type="submit" data-etat="incomplet">Formulaire incomplet</button>
+          </form>
+        </section>
       </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="contenu">
-      <p class="monogramme">L &amp; M</p>
-      <svg class="ornement" viewBox="0 0 200 20" fill="none" aria-hidden="true"><line x1="0" y1="10" x2="84" y2="10" stroke="#5E1A24"/><path d="M100 2 C106 7 106 13 100 18 C94 13 94 7 100 2 Z" stroke="#5E1A24"/><line x1="100" y1="5" x2="100" y2="15" stroke="#5E1A24" stroke-width="0.75"/><line x1="116" y1="10" x2="200" y2="10" stroke="#5E1A24"/></svg>
-      <p class="petit">1<sup>er</sup>, 2 &amp; 3 octobre 2027 · Manoir du Bout du Pont, Agnac</p>
-    </div>
-  </footer>
+    </main>
+  </div>
 
   <dialog id="confirmation" aria-labelledby="confirmation-titre">
     <p class="surtitre">Merci</p>

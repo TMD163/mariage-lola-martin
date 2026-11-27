@@ -1,0 +1,348 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 58 360 188" role="img" aria-label="Illustration : les mariés marchant main dans la main parmi les fleurs des champs, devant le manoir">
+  <!--
+    Palette : encre crème #F5EFE4 · rose poudré #D9A5A0 · sauge #A9B391 · ocre #D2AE6D · bleu ardoise #8A98A8
+    Pensée pour un fond bordeaux #5E1A24 (fond transparent ici).
+    Structure : #manoir (arrière-plan) · #horizon · #couple (#mariee, #marie, #mains) · #fleurs
+    Chaque personnage = un groupe .lavis (aquarelle) sous un groupe .trait (encre).
+    Les fleurs sont des motifs réutilisables (#herbe, #graminee, #coquelicot, #epi, #bouton, #brin) placés avec use.
+  -->
+  <defs>
+    <!-- lavis d'aquarelle : bord irrégulier + pigment inégal -->
+    <filter id="lavis" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="bruit"/>
+      <feDisplacementMap in="SourceGraphic" in2="bruit" scale="5" xChannelSelector="R" yChannelSelector="G" result="bord"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="11" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.9 0 0 0 0.3" result="grainAlpha"/>
+      <feComposite in="bord" in2="grainAlpha" operator="in" result="pigment"/>
+      <feGaussianBlur in="pigment" stdDeviation="0.6"/>
+    </filter>
+    <!-- lavis plus fin pour les petites fleurs -->
+    <filter id="lavisFin" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="4" result="bruit"/>
+      <feDisplacementMap in="SourceGraphic" in2="bruit" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="bord"/>
+      <feGaussianBlur in="bord" stdDeviation="0.3"/>
+    </filter>
+    <!-- la robe pâlit vers l'ourlet -->
+    <linearGradient id="degradeRobe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9A5A0" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#D9A5A0" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <!-- ===== Motifs de fleurs (origine = pied de la tige, la plante pousse vers le haut) ===== -->
+    <g id="herbe" fill="none" stroke="#F5EFE4" stroke-linecap="round" stroke-width="0.75">
+      <path d="M0,0 C-1.2,-7 -3.6,-12 -8,-16.4"/>
+      <path d="M0.4,0 C0.6,-8 -0.2,-15 1.4,-22"/>
+      <path d="M0.8,0 C2.6,-6 5,-10 9,-13"/>
+      <path d="M-0.2,0 C-1.4,-3.6 -2.8,-6 -4.6,-7.6"/>
+    </g>
+
+    <g id="graminee" stroke="#F5EFE4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M0,0 C0.4,-12 -0.6,-24 2.6,-38" stroke-width="0.7"/>
+      <path d="M1,-24 l-1.4,-1.8 M1.3,-25.6 l1.6,-1.6 M1.5,-27.6 l-1.4,-1.8 M1.8,-29.2 l1.5,-1.6 M2,-31.2 l-1.3,-1.7 M2.2,-32.8 l1.4,-1.5 M2.4,-34.8 l-1.1,-1.5 M2.5,-36.2 l1.1,-1.3" stroke-width="0.55"/>
+      <path d="M0.2,-4 C-2.4,-7 -3.4,-11 -3,-15" stroke-width="0.6"/>
+    </g>
+
+    <g id="coquelicot" stroke="#F5EFE4" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="none" filter="url(#lavisFin)">
+        <path d="M-4.2,-27.4 C-5.2,-31.6 -2.4,-34.4 0.2,-33 C2.8,-34.6 5.8,-31.6 4.4,-27.4 C3.2,-24.6 -3.2,-24.4 -4.2,-27.4 Z" fill="#D9A5A0" fill-opacity="0.62"/>
+        <path d="M-1,-12.8 C-4,-13.6 -6.2,-16 -6.6,-19 C-3.6,-18.4 -1.6,-16 -1,-12.8 Z" fill="#A9B391" fill-opacity="0.5"/>
+      </g>
+      <g fill="none">
+        <path d="M0,0 C1,-8 -1,-16 0.2,-25" stroke-width="0.8"/>
+        <path d="M-4.2,-27.4 C-5.2,-31.6 -2.4,-34.4 0.2,-33 C2.8,-34.6 5.8,-31.6 4.4,-27.4 C3.2,-24.6 -3.2,-24.4 -4.2,-27.4" stroke-width="0.9"/>
+        <path d="M0.2,-33 C-0.6,-30.6 -0.4,-27.8 0.4,-25.6" stroke-width="0.55"/>
+        <path d="M-0.2,-10 C-0.6,-11.2 -0.8,-12 -1,-12.8 C-1.6,-16 -3.6,-18.4 -6.6,-19 C-6.2,-16 -4,-13.6 -1,-12.8" stroke-width="0.6"/>
+        <!-- bouton penché -->
+        <path d="M0.4,-14 C3,-17 5,-19.4 6.2,-22.6 C7,-24.6 6.6,-26 5.6,-26.6" stroke-width="0.6"/>
+        <ellipse cx="5" cy="-28.4" rx="1.4" ry="2" transform="rotate(20 5 -28.4)" stroke-width="0.6"/>
+      </g>
+    </g>
+
+    <g id="epi" stroke="#F5EFE4" stroke-linecap="round" stroke-linejoin="round">
+      <g fill="#D2AE6D" fill-opacity="0.8" stroke="none" filter="url(#lavisFin)">
+        <ellipse cx="-0.8" cy="-24" rx="1.2" ry="2.1" transform="rotate(-25 -0.8 -24)"/>
+        <ellipse cx="2.8" cy="-26.4" rx="1.2" ry="2.1" transform="rotate(25 2.8 -26.4)"/>
+        <ellipse cx="-0.2" cy="-28.8" rx="1.1" ry="1.9" transform="rotate(-25 -0.2 -28.8)"/>
+        <ellipse cx="3" cy="-31" rx="1" ry="1.8" transform="rotate(25 3 -31)"/>
+        <ellipse cx="1.8" cy="-34" rx="0.9" ry="1.7"/>
+      </g>
+      <g fill="none">
+        <path d="M0,0 C0.6,-10 0.2,-22 1.8,-35.6" stroke-width="0.75"/>
+        <g stroke-width="0.5">
+          <ellipse cx="-0.8" cy="-24" rx="1.2" ry="2.1" transform="rotate(-25 -0.8 -24)"/>
+          <ellipse cx="2.8" cy="-26.4" rx="1.2" ry="2.1" transform="rotate(25 2.8 -26.4)"/>
+          <ellipse cx="-0.2" cy="-28.8" rx="1.1" ry="1.9" transform="rotate(-25 -0.2 -28.8)"/>
+          <ellipse cx="3" cy="-31" rx="1" ry="1.8" transform="rotate(25 3 -31)"/>
+          <ellipse cx="1.8" cy="-34" rx="0.9" ry="1.7"/>
+        </g>
+        <path d="M0.4,-6 C-2.2,-8.4 -3.2,-11.4 -2.8,-14.6 M0.4,-11 C2.6,-12.8 3.6,-15.4 3.4,-18.2" stroke-width="0.55"/>
+      </g>
+    </g>
+
+    <g id="bouton" stroke="#F5EFE4" stroke-linecap="round" stroke-linejoin="round">
+      <g fill="#D2AE6D" fill-opacity="0.8" stroke="none" filter="url(#lavisFin)">
+        <circle cx="-4.6" cy="-21.4" r="1.9"/>
+        <circle cx="0.8" cy="-25.6" r="2.1"/>
+        <circle cx="5" cy="-20" r="1.7"/>
+      </g>
+      <g fill="none" stroke-width="0.6">
+        <path d="M0,0 C0.6,-7 0,-12 0.4,-16 C0.6,-19 0.8,-21.4 0.8,-23.4" stroke-width="0.75"/>
+        <path d="M0.4,-15.6 C-1.6,-17 -3.2,-18.4 -4.4,-19.6 M0.5,-14.4 C2.2,-15.4 3.8,-16.8 4.8,-18.4"/>
+        <circle cx="-4.6" cy="-21.4" r="1.8"/>
+        <circle cx="0.8" cy="-25.6" r="2"/>
+        <circle cx="5" cy="-20" r="1.6"/>
+      </g>
+    </g>
+
+    <g id="brin" stroke="#F5EFE4" stroke-linecap="round" stroke-linejoin="round">
+      <g fill="#A9B391" fill-opacity="0.5" stroke="none" filter="url(#lavisFin)">
+        <path d="M0.4,-8 C-3.6,-9.6 -5.6,-12.4 -6,-15.4 C-2.6,-14.4 -0.6,-11.6 0.4,-8 Z"/>
+        <path d="M0.8,-14 C4.6,-15.2 6.6,-18 7,-21.2 C3.4,-20.4 1.4,-17.4 0.8,-14 Z"/>
+        <path d="M1,-20.6 C-2.6,-22.2 -4.2,-25 -4.2,-27.8 C-1.2,-26.6 0.4,-23.8 1,-20.6 Z"/>
+        <path d="M1.8,-27 C4.2,-28.6 5.2,-31 4.8,-33.4 C2.4,-32 1.4,-29.4 1.8,-27 Z"/>
+      </g>
+      <g fill="none" stroke-width="0.6">
+        <path d="M0,0 C0.6,-9 0.2,-19 2,-31.6" stroke-width="0.75"/>
+        <path d="M0.4,-8 C-3.6,-9.6 -5.6,-12.4 -6,-15.4 C-2.6,-14.4 -0.6,-11.6 0.4,-8"/>
+        <path d="M0.8,-14 C4.6,-15.2 6.6,-18 7,-21.2 C3.4,-20.4 1.4,-17.4 0.8,-14"/>
+        <path d="M1,-20.6 C-2.6,-22.2 -4.2,-25 -4.2,-27.8 C-1.2,-26.6 0.4,-23.8 1,-20.6"/>
+        <path d="M1.8,-27 C4.2,-28.6 5.2,-31 4.8,-33.4 C2.4,-32 1.4,-29.4 1.8,-27"/>
+      </g>
+    </g>
+  </defs>
+
+  <g id="scene" transform="translate(0,-12)">
+
+  <!-- ===================== MANOIR (arrière-plan, petit et discret) =====================
+       Dessiné à l'échelle 1 avec le sol à y=160, puis réduit (0.78) et posé sur l'horizon (y=150).
+       Pour le déplacer : changer translate(290,150). -->
+  <g id="manoir" transform="translate(290,150) scale(0.78) translate(-290,-160)" fill="none" stroke="#F5EFE4" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.85" opacity="0.42">
+    <!-- peuplier -->
+    <path d="M232.2,160 L232.4,147"/>
+    <path d="M232.4,147 C228.4,141 228.6,129 232.4,117.6 C236.2,129 236.4,141 232.4,147"/>
+    <!-- logis : toit très pentu en croupe -->
+    <path d="M257.4,130.4 L268.8,111.4 L305.4,111.2 L322.4,135.4"/>
+    <path d="M256.4,135.4 L322.6,135.4"/>
+    <path d="M262.4,126 L314,126.4 M266.4,119 L309.6,119.2" stroke-width="0.45"/>
+    <path d="M298.2,111.2 L298.2,104.8 L302.8,104.8 L302.8,111.2"/>
+    <path d="M318.6,135.6 L318.8,160 M257,160 L318.8,160"/>
+    <!-- fenêtres et porte en plein cintre -->
+    <path d="M266,142.2 h4.2 v6.2 h-4.2 z M303.6,142.2 h4.2 v6.2 h-4.2 z M292,141.6 h3.4 v4.6 h-3.4 z"/>
+    <path d="M280.6,160 L280.6,151.4 C280.6,147.4 286.6,147.4 286.6,151.4 L286.6,160"/>
+    <!-- quelques pierres -->
+    <path d="M262,155 h3 M273,139.6 h2.6 M296,153.6 h3.2 M310,150.6 h2.4" stroke-width="0.5"/>
+    <!-- dépendance basse -->
+    <path d="M318.8,143.8 L334.6,148.6 L334.8,160 L318.8,160"/>
+    <!-- arbre rond -->
+    <path d="M343,160 L343,151.4"/>
+    <path d="M343,151.4 C337.4,152 335.4,147 337.6,143.4 C337,139 341,136.2 344.4,137.6 C348,136.8 350.6,140.4 349.4,143.8 C351.2,147.4 348.4,151.6 343,151.4"/>
+    <!-- tour ronde / pigeonnier, toit conique -->
+    <path d="M241.2,160 L241.8,129.6 M256.6,160 L256,129.6"/>
+    <path d="M241.2,160 C246,161.4 251.6,161.4 256.6,160"/>
+    <path d="M238.6,129.6 C242,121.4 245.4,111.6 248.4,101.8 C251.2,111.6 254.6,121.4 258.4,129.6"/>
+    <path d="M238.6,129.6 C245,131.4 252,131.4 258.4,129.6"/>
+    <path d="M248.4,101.8 L248.4,98.6"/>
+    <path d="M247.6,137.6 L247.6,142.2 L250,142.2 L250,137.6 Z M244.8,150.6 L244.8,153.2 M252.6,148.8 L252.6,151.4" stroke-width="0.6"/>
+  </g>
+
+  <!-- ===================== HORIZON (interrompu derrière les mariés) ===================== -->
+  <g id="horizon" fill="none" stroke="#F5EFE4" stroke-linecap="round" stroke-width="0.7" opacity="0.4">
+    <path d="M16,152.4 C40,151.4 70,151.8 100,150.8"/>
+    <path d="M160,150.4 C168,150.2 176,150.2 186,150"/>
+    <path d="M220,149.8 C228,149.6 236,149.6 244,149.4"/>
+    <path d="M334,149.4 C339,149.6 343,149.8 347,150.4"/>
+  </g>
+
+  <!-- deux oiseaux -->
+  <g id="oiseaux" fill="none" stroke="#F5EFE4" stroke-linecap="round" stroke-width="0.7" opacity="0.5">
+    <path d="M268,86 C269.4,84.6 270.6,84.6 271.6,86 C272.6,84.4 274,84.2 275.4,85.2"/>
+    <path d="M280,79 C281,78 282,78 282.8,79 C283.6,77.8 284.6,77.6 285.6,78.4"/>
+  </g>
+
+  <!-- ===================== COUPLE ===================== -->
+  <g id="couple">
+    <!-- ombre légère au sol -->
+    <ellipse cx="156" cy="220.6" rx="72" ry="3.4" fill="#A9B391" fill-opacity="0.2" filter="url(#lavis)"/>
+
+    <!-- ~~ MARIÉE (de dos, tournée vers le marié) ~~ -->
+    <g id="mariee">
+      <g class="lavis" filter="url(#lavis)">
+        <!-- robe -->
+        <path fill="url(#degradeRobe)" d="M124,104 C128,107 132.4,110.6 136.2,113.6 C139.8,110.4 144,106.6 148,103.6 C146.8,110.6 145.8,117.6 145,124.2 C148.6,138 153.6,155 158.6,170 C162.6,184 166.6,200 170,215.4 C166.4,218.8 162,221.6 156.4,220 C147.6,217.4 138.6,222.4 129.6,218.6 C120.6,214.4 112,218 103.4,213.8 C95.6,210 88,212.4 80,208.6 C90.6,200 100.4,188 108.6,172 C117,155 123.6,138 127,124.6 C126,118 125.2,111 124,104 Z"/>
+        <!-- fleurs dans le chignon -->
+        <circle cx="139.8" cy="81.6" r="1.3" fill="#D9A5A0" fill-opacity="0.9"/>
+        <circle cx="137.6" cy="80.6" r="0.9" fill="#D9A5A0" fill-opacity="0.9"/>
+        <path d="M139.6,83.2 C141,82.8 142,83.4 142.4,84.6 C141,84.8 140.2,84.4 139.6,83.2 Z" fill="#A9B391" fill-opacity="0.8"/>
+        <!-- bouquet -->
+        <circle cx="109.4" cy="140.4" r="3" fill="#D9A5A0" fill-opacity="0.7"/>
+        <circle cx="104.8" cy="144.8" r="2.4" fill="#D9A5A0" fill-opacity="0.55"/>
+        <circle cx="110.6" cy="146.2" r="1.6" fill="#D2AE6D" fill-opacity="0.7"/>
+        <path d="M107.6,148.8 C104,149.6 101,152 99.6,155 C103.4,154.6 106.4,152.2 107.6,148.8 Z" fill="#A9B391" fill-opacity="0.55"/>
+      </g>
+      <g class="trait" fill="none" stroke="#F5EFE4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05">
+        <!-- tête, chignon bas (dessinée à l'échelle 1 puis réduite autour de la nuque) -->
+        <g transform="translate(135.6,90) scale(0.8) translate(-135.6,-90)">
+          <path d="M127,80 C125.8,73.4 129.4,67.8 135.2,67.4 C138.6,67.2 141.4,68.8 142.6,71.8 C143.4,74 143.4,76.6 143,78.8 C142.6,82.6 141.8,85.4 140.2,87.4 C137.4,88.6 133.6,88.6 131.2,88 C129,86.4 127.4,83.6 127,80 Z" fill="#F5EFE4" fill-opacity="0.14" stroke="none"/>
+          <!-- joue et cils : elle se tourne vers lui -->
+          <path d="M142.8,74.8 C144.8,76 145.8,78.2 145.6,80.4 C145.4,83 143.8,85.6 141,87.8" stroke-width="0.9"/>
+          <path d="M144.6,77 l1.1,-0.5" stroke-width="0.6"/>
+          <path d="M127,80 C125.8,73.4 129.4,67.8 135.2,67.4 C138.6,67.2 141.4,68.8 142.6,71.8 C143.4,74 143.4,76.6 143,78.8 C142.6,82.6 141.8,85.4 140.2,87.4" stroke-width="1.4"/>
+          <path d="M127,80 C127.4,83.6 129,86.4 131.2,88" stroke-width="1.4"/>
+          <path d="M141.6,79.4 C143,79.6 143.2,82.2 141.6,83.2" stroke-width="0.7"/>
+          <!-- chignon torsadé -->
+          <path d="M131,84.2 C130.2,81.2 132.6,79.2 135.4,79.8 C136.8,80.1 137.6,81.2 137.4,82.6" stroke-width="0.95"/>
+          <path d="M135.8,80.6 C138.8,79.4 141.8,81.2 141.2,84.2 C140.8,86 139.2,86.8 137.6,86.6" stroke-width="0.95"/>
+          <path d="M131,84.2 C131.2,86.8 133.6,88.4 136.4,87.8 C137.4,87.6 138,87.2 138.4,86.6" stroke-width="0.95"/>
+          <path d="M132.8,82.4 C134.4,83.6 135.6,85 136,86.8 M136.6,81.6 C138.2,82.4 139.4,83.6 139.8,85.2" stroke-width="0.55"/>
+          <!-- mèches peignées vers le chignon -->
+          <path d="M127.6,76 C130,78 131.4,80 132,82 M128.6,71.6 C131.6,74 133.4,77.2 134,80.2 M132.4,68.2 C134.8,71 135.8,74.8 135.8,79.6 M137.4,67.6 C138.6,71 138.8,75 138,79.8 M141.2,70 C140.8,73.6 140,76.6 139.2,80.2 M142.8,75 C141.8,77.2 141,78.8 140.4,80.8" stroke-width="0.45"/>
+          <path d="M127.4,78.6 C129.4,79.8 130.8,81.4 131.4,83 M128,73.8 C130.4,75.8 132,78.4 132.8,80.8 M130.6,69.6 C132.8,72.4 134.2,75.6 134.8,79.4 M134.8,67.8 C136.4,70.6 137.2,74 137,78.6 M139.4,68.4 C140,71.6 139.8,75 139,79 M142,72.6 C141.6,75.4 140.6,77.8 140,80" stroke-width="0.35"/>
+          <path d="M130.6,87.6 C129.4,90 131.2,91.8 130.2,94.2" stroke-width="0.6"/>
+        </g>
+        <circle cx="139.8" cy="81.6" r="1.2" stroke-width="0.5"/>
+        <circle cx="137.6" cy="80.6" r="0.8" stroke-width="0.45"/>
+        <!-- nuque, épaules -->
+        <path d="M132,88.4 C132.4,90.6 132.2,92.6 131.6,94.4 M139.2,88 C139,90.4 139.4,92.4 140.2,94"/>
+        <path d="M131.6,94.4 C128,95.6 124.4,96.8 122.4,99.6 M140.2,94 C143.8,95 147.4,96 149.6,98.8"/>
+        <path d="M136,98.6 C136.2,101.6 136.4,104.4 136.2,107.4" stroke-width="0.5"/>
+        <path d="M128,101.8 C129.4,103.2 131,103.8 132.4,103.8 M144.6,101.4 C143.2,102.8 141.6,103.4 140.2,103.4" stroke-width="0.45"/>
+        <!-- corsage dos nu en V, mancherons de dentelle -->
+        <path d="M124,104 C128,107 132.4,110.6 136.2,113.6 C139.8,110.4 144,106.6 148,103.6"/>
+        <path d="M122.4,99.6 C122,101.6 122.6,103.4 124,104 M149.6,98.8 C149.8,100.8 149.2,102.6 148,103.6" stroke-width="0.8"/>
+        <path d="M127,106.6 l0.2,0.2 M130.6,109.4 l0.2,0.2 M141.6,109.4 l0.2,0.2 M145,106.4 l0.2,0.2 M123.2,101.6 l0.2,0.2 M148.8,101 l0.2,0.2" stroke-width="0.9"/>
+        <path d="M124,104 C125.2,111 126,118 127,124.6 M148,103.6 C146.8,110.6 145.8,117.6 145,124.2"/>
+        <path d="M127,124.6 C132.6,126 139.4,125.8 145,124.2"/>
+        <!-- noeud à la taille -->
+        <path d="M136,125.6 C133.2,122.6 130.2,123.8 131.4,126.4 C132.6,128.2 134.8,127 136,125.6 C138.8,122.6 141.8,123.8 140.6,126.4 C139.4,128.2 137.2,127 136,125.6" stroke-width="0.8"/>
+        <path d="M135.4,126.4 C134,131.6 131.6,136 128.6,140 M136.6,126.4 C138,131.4 140.2,135.6 143,139.2" stroke-width="0.7"/>
+        <!-- jupe qui flotte vers l'arrière -->
+        <path d="M127,124.6 C123.6,138 117,155 108.6,172 C100.4,188 90.6,200 80,208.6" stroke-width="1.2"/>
+        <path d="M145,124.2 C148.6,138 153.6,155 158.6,170 C162.6,184 166.6,200 170,215.4" stroke-width="1.2"/>
+        <path d="M80,208.6 C88,212.4 95.6,210 103.4,213.8 C112,218 120.6,214.4 129.6,218.6 C138.6,222.4 147.6,217.4 156.4,220 C162,221.6 166.4,218.8 170,215.4" stroke-width="1.2"/>
+        <path d="M80,208.6 C78,207.2 77.4,205.2 78.6,203.4" stroke-width="0.8"/>
+        <path d="M131,127.4 C129.6,146 123,168 114,188 C110,197 106.6,205 104.2,212.6 M135.8,128 C135.6,150 132.4,176 131.4,196 C130.8,205 130.4,212 129.6,218 M140.6,127.6 C141.4,146 145.6,172 149.4,192 C151,202 152.4,210 153.6,218.4" stroke-width="0.65"/>
+        <path d="M128.8,136 C122,158 108.4,182 91,205" stroke-width="0.5"/>
+        <!-- bras gauche + bouquet -->
+        <path d="M122.4,99.6 C119.8,106.4 118.4,113.6 117.6,120.4 C116.8,127 115.6,132.4 113.6,137.4"/>
+        <path d="M125.4,108 C123.4,114.6 121.8,121.6 120.6,127.6 C119.6,132 118.4,135.6 117,138.6"/>
+        <path d="M113.6,137.4 C112.4,140.4 113,143 115,143.6 C116.8,144 117.8,141.6 117,138.6" stroke-width="0.9"/>
+        <!-- petites roses en spirale -->
+        <path transform="translate(109.4,140.4)" d="M0,0 c0.8,-0.6 1.6,0.2 1.2,1 c-0.6,1.2 -2.6,1 -2.8,-0.4 c-0.4,-1.8 1.6,-3 3.2,-2.4 c1.8,0.8 1.8,3.4 0.4,4.6 c-1.6,1.4 -4.4,1 -5.2,-1 c-0.4,-1.2 0,-2.4 0.6,-3.2" stroke-width="0.65"/>
+        <path transform="translate(104.8,144.8) scale(0.8)" d="M0,0 c0.8,-0.6 1.6,0.2 1.2,1 c-0.6,1.2 -2.6,1 -2.8,-0.4 c-0.4,-1.8 1.6,-3 3.2,-2.4 c1.8,0.8 1.8,3.4 0.4,4.6 c-1.6,1.4 -4.4,1 -5.2,-1 c-0.4,-1.2 0,-2.4 0.6,-3.2" stroke-width="0.75"/>
+        <path d="M110.6,144.8 l0,0.1 M111.6,146.6 l0,0.1 M109.8,147.2 l0,0.1" stroke-width="1"/>
+        <path d="M114.4,142.6 C112,147.4 109.4,151.4 106.2,155.2 M115.2,143.6 C114.2,148.6 112.6,152.6 110.6,156.6" stroke-width="0.6"/>
+        <path d="M107.6,148.8 C104,149.6 101,152 99.6,155 C103.4,154.6 106.4,152.2 107.6,148.8" stroke-width="0.55"/>
+        <path d="M115.6,144 C113.6,150.4 117.4,157 113.6,165 M116.6,143.8 C118.4,149.6 117.2,155 119.6,160.6" stroke-width="0.55"/>
+        <!-- bras droit tendu vers le marié -->
+        <path d="M149.6,98.8 C152.6,105.6 154.4,112.8 156,119.4 C157.8,126 160.6,132.2 164.2,137.2"/>
+        <path d="M146.6,108 C148.4,115.4 150.4,122 152.6,127.4 C155,133 158.2,137.6 162,140.6"/>
+      </g>
+    </g>
+
+    <!-- ~~ MARIÉ (de dos, chemise et bretelles croisées) ~~ -->
+    <g id="marie">
+      <g class="lavis" filter="url(#lavis)">
+        <!-- chemise : voile crème très léger -->
+        <path fill="#F5EFE4" fill-opacity="0.12" d="M196.6,89 C191.4,89.8 187.4,91.6 185,96 C182.6,103 181.2,110 180,116.4 C178.6,123 175.6,130 171.6,135.6 L174.6,139.2 C178.2,135.6 181,130.6 182.8,125 L187.6,108 C188.2,116 188.6,126 189.6,134 L213,134 C213.6,126 214,116 214.4,108 C215.6,115 216.6,124 218.4,137 L223.6,136 C222.8,130.4 222.4,124.4 221.8,117.6 C221.2,110.6 219.8,103 217.2,96 C215,91.6 211,89.8 205.8,89 C202.8,90.2 199.6,90.2 196.6,89 Z"/>
+        <!-- bretelles -->
+        <path fill="none" stroke="#8A98A8" stroke-opacity="0.75" stroke-width="2.4" stroke-linecap="round" d="M194.4,90.2 C197.2,100 203.2,118 206.6,133.6 M208,90.2 C205.2,100 199.2,118 195.8,133.6"/>
+        <!-- pantalon -->
+        <path fill="#8A98A8" fill-opacity="0.6" d="M189.4,134 C196.6,135.6 205.4,135.6 213,134 C213.6,150 215.2,170 216.2,182 C217.2,192 218.6,202 220,211 L211.6,211 C210.4,202 209,192 207.8,182 C206.4,172 204.4,158 202,143.6 L200.6,143.6 C200.2,168 200.4,182 200.8,192 C201,199 201.2,204 201.4,208.6 L195.4,208.6 C195,204 194.4,198 193.6,190 C192,174 190.4,156 189.4,134 Z"/>
+      </g>
+      <g class="trait" fill="none" stroke="#F5EFE4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05">
+        <!-- tête légèrement tournée vers la mariée -->
+        <g transform="translate(201.2,86) scale(0.82) translate(-201.2,-86)">
+          <path d="M193,74.6 C192.2,69.4 193.8,65.4 197.4,63.8 C198.6,63 200,62.8 201.6,62.8 C203.4,62.6 205,63.2 206.4,64.2 C209.2,66.2 210.2,70 209.6,74.6 C209.2,77.6 208.6,79.4 207.8,80.8 C206.8,81.6 205.6,82.2 204.2,82.4 C201.4,82.8 198,82.6 195.4,81 C194,79 193.2,77 193,74.6 Z" fill="#F5EFE4" fill-opacity="0.14" stroke="none"/>
+          <!-- joue : il se tourne vers elle -->
+          <path d="M192.8,69.4 C190.6,71.2 189.8,74.4 190.2,77.4 C190.6,80.4 192.4,82.8 195,84.6" stroke-width="0.95"/>
+          <path d="M191.2,72.4 l-1,-0.3" stroke-width="0.6"/>
+          <path d="M193,74.6 C192.2,69.4 193.8,65.4 197.4,63.8 C198.6,63 200,62.8 201.6,62.8 C203.4,62.6 205,63.2 206.4,64.2 C209.2,66.2 210.2,70 209.6,74.6 C209.2,78.8 207.8,82 205.6,84" stroke-width="1.4"/>
+          <path d="M193,74.6 C193.2,78.6 194.6,81.8 196.8,84" stroke-width="1.4"/>
+          <path d="M193.8,72.8 C192,72.6 191.8,76.2 193.8,77.6" stroke-width="0.8"/>
+          <path d="M196.4,66.4 c1,1.4 1.4,2.8 1.2,4.4 M201.2,64.6 c0.6,1.4 0.8,3 0.4,4.6 M205.8,66.2 c-0.4,1.4 -0.4,3 0.2,4.4 M197.8,73.4 c0.8,1.2 1,2.6 0.8,4 M204.6,74 c-0.6,1.2 -0.6,2.6 0,3.8 M201,70.6 c0.4,1.2 0.4,2.6 0,3.8 M199.2,77.6 c0.2,1 0.2,2 -0.2,2.8" stroke-width="0.7"/>
+          <path d="M194.8,69.2 c0.8,1.2 1.2,2.4 1,3.8 M198.6,64.4 c0.6,1.2 0.8,2.6 0.6,4 M203.6,63.6 c0.2,1.4 0.2,2.8 -0.2,4.2 M208,68.8 c-0.4,1.4 -0.4,2.8 0,4 M199.2,68.4 c0.4,1.2 0.6,2.4 0.4,3.6 M203.6,69.4 c0,1.2 0,2.4 -0.4,3.6 M207.4,75.4 c-0.4,1 -0.4,2.2 0,3.2 M195.6,76.2 c0.6,1 0.8,2.2 0.6,3.2 M202,76.6 c0.2,1 0.2,2 0,3" stroke-width="0.5"/>
+          <path d="M195.4,81 C198,82.6 201.4,82.8 204.2,82.4 C205.6,82.2 206.8,81.6 207.8,80.8" stroke-width="0.8"/>
+        </g>
+        <!-- cou, col -->
+        <path d="M197.6,84.2 C197.8,86 197.8,87.6 197.2,89 M204.8,84.2 C204.6,86 204.6,87.6 205.2,89"/>
+        <path d="M197,87.2 C199.8,88.4 202.8,88.4 205.4,87.2 M196.6,89 C199.8,90.2 202.8,90.2 205.8,89" stroke-width="0.75"/>
+        <!-- épaules, chemise -->
+        <path d="M196.6,89 C191.4,89.8 187.4,91.6 185,96 M205.8,89 C211,89.8 215,91.6 217.2,96"/>
+        <path d="M188.4,92.6 C189.8,97 189.4,102 187.6,106 M213.8,92.6 C212.6,97 213,102 214.4,106" stroke-width="0.6"/>
+        <path d="M187.6,106 C188,113 188.2,120 188.6,126 C188.8,129.4 189.2,131.8 189.6,133.6 M214.4,106 C214,113 213.8,120 213.4,126 C213.2,129.4 213,131.8 212.8,133.6"/>
+        <!-- bretelles -->
+        <path d="M193.2,90.2 C196,100 202,118 205.4,133.8 M195.6,90 C198.4,100 204.2,118 207.8,133.8 M209.2,90.2 C206.4,100 200.4,118 197,133.8 M206.8,90 C204,100 198.2,118 194.6,133.8" stroke-width="0.55"/>
+        <!-- ceinture du pantalon -->
+        <path d="M189.4,134 C196.6,135.6 205.4,135.6 213,134"/>
+        <!-- bras gauche tendu vers la mariée -->
+        <path d="M185,96 C182.6,103 181.2,110 180,116.4 C178.6,123 175.6,130 171.6,135.6"/>
+        <path d="M187.6,106 C186,113 184.6,119.4 182.8,125 C181,130.6 178.2,135.6 174.6,139.2"/>
+        <path d="M172.8,133.6 C174.4,134.8 175.6,136.2 176.4,137.6" stroke-width="0.7"/>
+        <!-- bras droit -->
+        <path d="M217.2,96 C219.8,103 221.2,110.6 221.8,117.6 C222.4,124.4 222.8,130.4 223.6,136"/>
+        <path d="M214.4,106 C215.6,113 216.6,120 217.2,126.4 C217.6,130.6 218,134 218.4,137"/>
+        <path d="M218.2,134.6 C219.8,135.4 221.6,135.2 223.2,134" stroke-width="0.7"/>
+        <path d="M218.6,137.2 C218.2,140.8 219,144.2 221,145 C223,145.6 224.2,142.8 223.8,139.6 C223.6,138.2 223.6,137 223.4,136.2" stroke-width="0.9"/>
+        <!-- jambe d'appui (en avant, pied plus loin) -->
+        <path d="M189.4,134 C190.4,156 192,174 193.6,190 C194.4,198 195,204 195.4,208.6 M202,143.6 C201.2,146 200.6,150 200.6,154 C200.2,168 200.4,182 200.8,192 C201,199 201.2,204 201.4,208.6"/>
+        <path d="M195.4,208.6 C194.8,212 196.6,214.6 198.6,214.6 C200.8,214.6 202,212 201.4,208.6" stroke-width="0.95"/>
+        <path d="M195.4,208.6 C197.4,209.4 199.4,209.4 201.4,208.6" stroke-width="0.6"/>
+        <!-- jambe arrière, talon levé -->
+        <path d="M213,134 C213.6,150 215.2,170 216.2,182 C217.2,192 218.6,202 220,211 M202,143.6 C204.4,158 206.4,172 207.8,182 C209,192 210.4,202 211.6,211"/>
+        <path d="M208.6,176.8 C210.8,178.4 212.8,178.8 215,178.4" stroke-width="0.55"/>
+        <path d="M211.6,211 C214.4,212 217.4,212 220,211" stroke-width="0.7"/>
+        <path d="M211.2,211.6 C210.4,216 212,220.6 215.4,222 C218.8,223.2 221.4,219.8 221.2,215.4 C221,213.6 220.6,212.2 220,211.4" stroke-width="0.95"/>
+        <path d="M211.6,216.4 C214.6,217.6 218.2,217.6 221.2,216.2" stroke-width="0.6"/>
+      </g>
+    </g>
+
+    <!-- ~~ MAINS JOINTES ~~ -->
+    <g id="mains" fill="none" stroke="#F5EFE4" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.95">
+      <path d="M164.2,137.2 C166.4,135.6 169.4,135.2 171.6,135.6"/>
+      <path d="M162,140.6 C164.6,143.2 169.6,143.6 173,141.2 C173.8,140.6 174.2,140 174.6,139.2"/>
+      <path d="M166.4,136.6 C167,138.8 166.8,140.8 166,142.4 M168.8,136 C169.6,138.2 169.6,140.6 169,142.8" stroke-width="0.6"/>
+    </g>
+  </g>
+
+  <!-- ===================== FLEURS DES CHAMPS ===================== -->
+  <g id="fleurs">
+    <!-- touffe de gauche -->
+    <use href="#herbe" transform="translate(20,224) scale(0.7)"/>
+    <use href="#graminee" transform="translate(28,226) rotate(-8) scale(0.9)"/>
+    <use href="#brin" transform="translate(38,225) scale(-0.8,0.8)"/>
+    <use href="#coquelicot" transform="translate(47,227) scale(0.95)"/>
+    <use href="#herbe" transform="translate(52,226) scale(0.9)"/>
+    <use href="#epi" transform="translate(60,224) rotate(6) scale(0.75)"/>
+    <use href="#bouton" transform="translate(68,226) scale(0.7)"/>
+    <use href="#herbe" transform="translate(76,225) scale(-0.6,0.6)"/>
+    <!-- bas de la robe, entre et devant les mariés -->
+    <use href="#herbe" transform="translate(98,228) scale(0.65)"/>
+    <use href="#herbe" transform="translate(124,231) scale(-0.55,0.55)"/>
+    <use href="#bouton" transform="translate(141,234) scale(0.55)"/>
+    <use href="#herbe" transform="translate(160,231) scale(0.6)"/>
+    <use href="#graminee" transform="translate(180,226) rotate(5) scale(0.75)"/>
+    <use href="#herbe" transform="translate(205,229) scale(-0.55,0.55)"/>
+    <!-- touffe de droite -->
+    <use href="#herbe" transform="translate(228,226) scale(0.75)"/>
+    <use href="#coquelicot" transform="translate(236,227) scale(1.1)"/>
+    <use href="#brin" transform="translate(245,226) rotate(8) scale(0.85)"/>
+    <use href="#graminee" transform="translate(252,227) rotate(10) scale(1.05)"/>
+    <use href="#herbe" transform="translate(259,227) scale(-0.9,0.9)"/>
+    <use href="#epi" transform="translate(266,226) rotate(-5) scale(0.9)"/>
+    <use href="#bouton" transform="translate(276,227) scale(0.85)"/>
+    <use href="#coquelicot" transform="translate(287,226) scale(-0.7,0.7)"/>
+    <use href="#herbe" transform="translate(294,227) scale(0.7)"/>
+    <use href="#graminee" transform="translate(304,226) rotate(-6) scale(0.7)"/>
+    <use href="#herbe" transform="translate(316,225) scale(-0.55,0.55)"/>
+    <!-- premier plan, aux coins -->
+    <use href="#graminee" transform="translate(12,236) rotate(-6) scale(1.1)"/>
+    <use href="#herbe" transform="translate(17,237) scale(0.7)"/>
+    <use href="#epi" transform="translate(340,237) rotate(7) scale(1)"/>
+    <use href="#herbe" transform="translate(345,238) scale(-0.7,0.7)"/>
+    <!-- quelques traits de sol -->
+    <g fill="none" stroke="#F5EFE4" stroke-linecap="round" stroke-width="0.55" opacity="0.55">
+      <path d="M22,226.4 C36,225.8 50,226.6 64,226 M226,227 C246,226.4 266,227.2 288,226.6 M96,229.6 C110,230.4 122,229.8 132,230.4"/>
+    </g>
+  </g>
+  </g>
+</svg>
